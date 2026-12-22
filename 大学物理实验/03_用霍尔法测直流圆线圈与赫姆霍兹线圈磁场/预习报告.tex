@@ -1,0 +1,117 @@
+\documentclass{Preport}%预习报告类（Preport.cls 已放在同目录）
+
+\usepackage{amsmath, amssymb, amsfonts}%正文用到 \boxed、\eqref、\text 等，需加载
+\usepackage{float}%正文用到 figure[H]，需加载
+\usepackage{siunitx}%正文用到 \unit、\per 等单位命令，需加载
+\usepackage{cleveref}%正文用到 \cref 交叉引用，需加载（建议放在最后）
+
+\exname{用霍尔法测直流圆线圈与赫姆霍兹线圈磁场} %实验名称
+%\extable{} %实验桌号（预习报告封面无此项，且 Preport.cls 未定义该命令，已注释）
+\instructor{周小舟} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{9} %月
+\nday{29} %日
+\nweekday{二} %星期几，e.g. \nweekday{三}
+\daypart{上午}%上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\makecover%输出封面
+
+\section{预习报告（10分）}
+
+
+\subsection{实验综述（5分）}
+\paragraph{载流圆线圈与亥姆霍兹线圈的磁场分布}
+本实验旨在研究不同线圈组合下的磁场分布特性。
+对于半径为 $R$、匝数为 $N_0$ 的载流圆线圈，当通以直流电流 $I$ 时，根据毕奥-萨伐尔定律，其轴线上距离圆心 $X$ 处的磁感应强度 $B$ 可表示为：
+\begin{equation}
+    B = \frac{\mu_0 N_0 I R^2}{2 (R^2 + X^2)^{3/2}}
+\end{equation}
+式中 $\mu_0$ 为真空磁导率。理论上，单一线圈的磁场分布呈单峰状，以线圈中心为对称轴向两侧衰减。
+
+为了获得均匀磁场，通常采用亥姆霍兹线圈结构。如\cref{fig:xianquan}右图所示，该装置由两个完全相同的圆线圈组成，它们彼此平行、共轴，且通以同向电流。当两线圈间距 $d$ 严格等于线圈半径 $R$ 时，两线圈产生的磁场在中心区域相互叠加，使得中心轴线附近较大范围内形成均匀度极高的匀强磁场区。
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[thick, >=stealth, scale=1.15]
+      % ---------- 左：载流圆线圈 ----------
+      \begin{scope}
+        \draw[dashed, gray] (-2.7,0) -- (2.7,0);            % 轴线
+        \fill[gray!40] (-0.16,-1.0) rectangle (0.16,1.0);   % 线圈（侧视）
+        \draw[gray!55] (-0.16,-1.0) rectangle (0.16,1.0);
+        \draw (0,0) ellipse (1.3 and 1.15);                  % 磁感线
+        \draw (0,0) ellipse (2.0 and 1.65);
+        \draw (0,0) ellipse (2.7 and 2.15);
+        \draw[->] (0.3,0) -- (1.4,0);                        % B 方向
+        \node at (0,-2.6) {载流圆线圈};
+      \end{scope}
+      % ---------- 右：亥姆霍兹线圈 ----------
+      \begin{scope}[xshift=6.1cm]
+        \draw[dashed, gray] (-2.7,0) -- (2.7,0);
+        \fill[gray!40] (-1.16,-1.0) rectangle (-0.84,1.0);
+        \fill[gray!40] (0.84,-1.0) rectangle (1.16,1.0);
+        \draw[gray!55] (-1.16,-1.0) rectangle (-0.84,1.0);
+        \draw[gray!55] (0.84,-1.0) rectangle (1.16,1.0);
+        \draw[->] (-0.7, 0.7) -- (0.7, 0.7);                 % 中心匀强场
+        \draw[->] (-0.7, 0.35) -- (0.7, 0.35);
+        \draw[->] (-0.7, 0.0) -- (0.7, 0.0);
+        \draw[->] (-0.7,-0.35) -- (0.7,-0.35);
+        \draw[->] (-0.7,-0.7) -- (0.7,-0.7);
+        \draw (0,0) ellipse (1.75 and 1.45);                 % 外部磁感线
+        \draw (0,0) ellipse (2.45 and 2.0);
+        \draw[<->] (-1.0,1.25) -- (1.0,1.25);                % 间距标注
+        \node[fill=white, inner sep=1pt] at (0,1.25) {$d=R$};
+        \node at (0,-2.6) {亥姆霍兹线圈};
+      \end{scope}
+    \end{tikzpicture}
+    \caption{载流圆线圈（左）与亥姆霍兹线圈（右）的磁场分布示意图}
+    \label{fig:xianquan}
+\end{figure}
+
+\paragraph{霍尔效应测量原理}
+本实验利用霍尔效应来探测上述磁场分布。霍尔效应是指置于磁场中的载流导体，在垂直于电流和磁场的方向上产生电势差的现象。
+如\cref{fig:huoerxiaoying}所示，设霍尔元件为 $P$ 型半导体，厚度为 $d$。当工作电流 $I_H$ 流过元件，且磁场 $B$ 垂直作用于薄片表面时，载流子（空穴）在洛伦兹力 $F_B = q(\boldsymbol{v} \times \boldsymbol{B})$ 的作用下发生横向偏转，并在元件两侧（$a, b$ 面）积累电荷。
+这种电荷积累建立了横向电场 $E$，当电场力 $F_E = qE$ 与洛伦兹力达到动态平衡时，两侧电势差趋于稳定，该电势差称为霍尔电压 $U_H$。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figures/huoerxiaoying.png}
+    \caption{利用霍尔效应测磁场的原理图}
+    \label{fig:huoerxiaoying}
+\end{figure}
+
+霍尔电压与磁感应强度遵循如下线性关系：
+\begin{equation}
+    U_H = K_H \cdot I_H \cdot B
+\end{equation}
+式中 $K_H$ 为霍尔元件的灵敏度，其单位通常表示为 \unit{\milli\volt\per\milli\ampere\per\tesla}。在已知灵敏度 $K_H$ 和工作电流 $I_H$的前提下，通过测量霍尔电压 $U_H$，即可反解出待测磁场 $B$ 的大小。
+
+\subsubsection{实验内容与预期现象}
+实验将围绕磁场分布的测量与分析展开。首先测量单个载流圆线圈轴线上的磁场，预期观测到磁感应强度 $B$ 随距离 $X$ 呈钟形分布，且关于圆心严格对称。
+
+随后构建亥姆霍兹线圈，测量其轴线磁场。当线圈间距 $d=R$ 时，预期在两线圈中心连线区域观测到一段 $B$ 值基本恒定的“平台期”，即匀强磁场区。在此基础上，进一步改变线圈间距（设置为 $d=R/2$ 或 $d=2R$），对比不同间距下磁场分布的均匀性变化，验证亥姆霍兹条件的唯一性。
+
+此外，实验还将探索载流圆线圈沿径向的磁场分布规律，以建立对空间磁场分布的立体认知。
+
+
+\subsection{实验重点（3分）}
+\begin{enumerate}
+    \item \textbf{原理掌握与仪器使用}：深入理解霍尔效应的物理机制，熟练掌握FB511型霍尔法亥姆霍兹线圈磁场实验仪的操作，包括励磁电流的调节与读数。
+    \item \textbf{轴向磁场分布测量}：通过移动霍尔传感器，精确描绘载流圆线圈及亥姆霍兹线圈轴线上的磁场分布曲线，验证理论公式。
+    \item \textbf{间距对磁场均匀性的影响}：通过对比 $d=R$、$d=R/2$ 及 $d=2R$ 三种情形下的磁场分布，量化分析线圈间距对磁场均匀区范围的影响。
+\end{enumerate}
+
+\subsection{实验难点（2分）}
+\begin{enumerate}
+    \item \textbf{系统误差的消除}：霍尔元件测量中存在“不等位电势”等副效应干扰。难点在于如何通过改变工作电流方向和磁场方向（对称测量法）来有效消除地磁场、热电势及不等位电势引入的系统误差。
+    \item \textbf{实验操作的精准度}：传感器探头位置的微小偏差都会显著影响测量结果，特别是在测量径向分布或寻找亥姆霍兹线圈中心点时，需精细控制探头位移。
+    \item \textbf{数据处理与参数计算}：需要结合霍尔元件的具体参数进行计算，并正确处理单位换算，将电压读数准确映射为磁感应强度。
+\end{enumerate}
+
+\end{document}
