@@ -1,0 +1,63 @@
+\documentclass{Preport}%预习报告类（Preport.cls 已放在同目录）
+
+\usepackage{amsmath, amssymb, amsfonts}%正文用到 \boxed、\eqref、\text 等，需加载
+\usepackage{float}%正文用到 figure[H]，需加载
+
+\exname{直流双臂电桥} %实验名称
+%\extable{} %实验桌号（预习报告封面无此项，且 Preport.cls 未定义该命令，已注释）
+\instructor{宋斌} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{9} %月
+\nday{20} %日
+\nweekday{日} %星期几，e.g. \nweekday{三}
+\daypart{上午}%上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\makecover%输出封面
+
+\section{预习报告（10分）}
+
+
+\subsection{实验综述（5分）}
+
+测量低电阻时，惠斯登电桥的导线电阻与接触电阻与被测值同数量级，会带来显著误差。为解决这一问题，设计了直流双臂电桥的低电阻测量仪器。
+
+直流双臂电桥的核心是四端接法，待测电阻 $R_x$ 与标准电阻 $R_s$ 各引出两个电流端和两个电压端，电流端通过工作电流，电压端直接取样电阻两端的电压。由于电压端所在回路在电桥平衡时电流极小，其附加电阻可忽略，从而将引线与接触电阻排除在测量之外。
+
+电桥结构如图所示：$R_1$、$R_2$ 与 $R_3$、$R_4$ 为两组比例臂，$r$ 为连接 $R_x$、$R_s$ 的跨线电阻，$G$ 为检流计。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{直流双臂电桥.png}
+    \caption{双臂电桥测低电阻电路图}
+    \label{fig:kelvin}
+\end{figure}
+
+调节比例臂使检流计中无电流（电桥平衡）；当两组比例臂满足 $R_1/R_2 = R_3/R_4$ 时，跨线电阻 $r$ 的影响被完全抵消，平衡条件为
+\begin{equation}
+R_x = \frac{R_1}{R_2}R_s .
+\end{equation}
+
+实验时，先按四端法接入导体、调节电桥平衡读出 $R_x$；再用游标卡尺和米尺测量直径 $d$、长度 $L$，由 $\rho=\dfrac{\pi d^2}{4L}R_x$ 算出电阻率；最后改变温度，记录 $R$--$T$ 数据并线性拟合，得电阻温度系数 $\alpha$。
+
+\subsection{实验重点（3分）}
+\begin{enumerate}
+    \item 深刻理解双臂电桥如何通过“四端子法”和引入第二比率臂来消除导线及接触电阻对测量结果的影响。
+    \item 熟练掌握电桥的正确操作步骤，能够通过粗调和细调，快速、准确地使电桥达到平衡状态。
+    \item 学会根据电桥的平衡条件公式 $R_x = R_s \frac{R_1}{R_2}$，准确计算出待测低电阻的阻值。
+\end{enumerate}
+
+\subsection{实验难点（2分）}
+\begin{enumerate}
+    \item 在电桥接近平衡时，需要适当提高检流计的灵敏度以精确判断。但灵敏度过高或过低都会给观察带来困难，需要准确把握切换时机。
+    \item 双臂电桥调节旋钮较多，需要在多个比率档位之间进行尝试。如何高效地进行粗调和细调，快速平衡是本实验的一个难点。
+    \item 对于低电阻测量，任何不稳定的接触都可能引入接触电阻，干扰电桥平衡的判断。确保所有接线柱拧紧、接触良好是实验成功的前提。
+\end{enumerate}
+\end{document}
