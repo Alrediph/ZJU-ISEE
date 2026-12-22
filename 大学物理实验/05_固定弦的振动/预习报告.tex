@@ -1,0 +1,160 @@
+\documentclass{Preport}%预习报告类（Preport.cls 已放在同目录）
+
+\usepackage{amsmath, amssymb, amsfonts}%正文用到 \boxed、\eqref、\text 等，需加载
+\usepackage{float}%正文用到 figure[H]，需加载
+\usepackage{subcaption}%正文用到 subfigure，需加载
+
+\exname{固定弦的振动} %实验名称
+\instructor{张利} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{10} %月
+\nday{20} %日
+\nweekday{二} %星期几，e.g. \nweekday{三}
+\daypart{上午}%上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\makecover%输出封面
+
+\section{预习报告（10分）}
+
+
+\subsection{实验综述（5分）}
+
+本实验以两端张紧并固定的弦线为研究对象，研究弦上横波的传播与驻波。实验由三部分组成：预备实验通过直接测量法测定棉线的线密度 $\mu$；采用驻波法，固定弦长、调节频率与张力使弦线形成稳定驻波，测出波长 $\lambda$ 与波速 $v$；拓展实验通过改变张力并扫频，寻找各阶共振频率，验证 $\lambda\propto\sqrt{T}$ 的规律。
+
+\subsubsection{实验原理}
+
+\paragraph{弦上横波的波速}
+设弦线的线密度（单位长度质量）为 $\mu$，所受张力为 $T$，则弦上横波的传播速度由下式决定
+\begin{equation}
+    \boxed{\,v=\sqrt{\frac{T}{\mu}}\,}
+    \label{eq:v}
+\end{equation}
+
+\paragraph{一维波动方程的推导}
+取弦上从 $x$ 到 $x+\mathrm{d}x$ 的一小段微元，其质量为 $\mu\,\mathrm{d}x$。当弦偏离平衡位置作微小横振动时，设其横向位移为 $y(x,t)$，且斜率很小，即 $\left|\dfrac{\partial y}{\partial x}\right|\ll 1$。微元两端所受张力的横向分力分别为 $-T\sin\theta(x)$ 与 $+T\sin\theta(x+\mathrm{d}x)$，在小角近似下 $\sin\theta\approx\tan\theta=\dfrac{\partial y}{\partial x}$，故微元所受横向合力为
+\begin{equation}
+    F_y = T\left.\frac{\partial y}{\partial x}\right|_{x+\mathrm{d}x}
+        - T\left.\frac{\partial y}{\partial x}\right|_{x}
+        = T\,\frac{\partial^2 y}{\partial x^2}\,\mathrm{d}x .
+\end{equation}
+由牛顿第二定律 $\mu\,\mathrm{d}x\,\dfrac{\partial^2 y}{\partial t^2}=F_y$，得
+\begin{equation}
+    \frac{\partial^2 y}{\partial t^2}
+    =\frac{T}{\mu}\frac{\partial^2 y}{\partial x^2}
+    =v^2\frac{\partial^2 y}{\partial x^2},
+    \label{eq:wave}
+\end{equation}
+其中 $v=\sqrt{T/\mu}$。式\eqref{eq:wave}即为一维波动方程。
+
+\paragraph{驻波解与驻波条件}
+波动方程\eqref{eq:wave}的一般解为沿 $+x$、$-x$ 方向传播的两列行波的叠加
+\begin{equation}
+    y(x,t)=f(x-vt)+g(x+vt) .
+\end{equation}
+对于两端固定、长为 $L$ 的弦线，边界条件为 $y(0,t)=y(L,t)=0$。采用分离变量法，令 $y(x,t)=X(x)\cos(\omega t+\varphi)$，代入式\eqref{eq:wave}得
+\begin{equation}
+    \frac{\mathrm{d}^2 X}{\mathrm{d}x^2}+k^2X=0,\qquad k=\frac{\omega}{v} .
+\end{equation}
+其通解为 $X(x)=A\sin kx+B\cos kx$。由 $X(0)=0$ 得 $B=0$；由 $X(L)=0$ 得 $\sin kL=0$，即
+\begin{equation}
+    kL=n\pi,\qquad n=1,2,3,\cdots ,
+    \label{eq:k}
+\end{equation}
+于是各阶驻波解（振型）为
+\begin{equation}
+    y_n(x,t)=A_n\sin\frac{n\pi x}{L}\cos(\omega_n t+\varphi_n),
+    \label{eq:standing}
+\end{equation}
+其中 $\omega_n=vk_n=\dfrac{n\pi v}{L}$。由 $k_n=\dfrac{2\pi}{\lambda_n}$，得第 $n$ 阶波长与频率
+\begin{equation}
+    \boxed{\,\lambda_n=\frac{2L}{n},\qquad
+    f_n=\frac{\omega_n}{2\pi}=\frac{n}{2L}\sqrt{\frac{T}{\mu}}=n f_1\,}
+    \label{eq:fn}
+\end{equation}
+式中 $f_1=\dfrac{1}{2L}\sqrt{\dfrac{T}{\mu}}$ 为基频，$n$ 即弦上的半波数（波腹数）。由式\eqref{eq:standing}可知：使 $\sin\dfrac{n\pi x}{L}=0$ 的位置 $x=\dfrac{mL}{n}$（$m=0,1,\cdots,n$）为波节，相邻波节间距为 $L/n=\lambda/2$；使 $\left|\sin\dfrac{n\pi x}{L}\right|=1$ 的位置为波腹。可见相邻波节（或波腹）之间的距离恰为半个波长，据此即可测量波长，如图\ref{fig:standing}、图\ref{fig:states}所示。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{实验原理_驻波.png}
+    \caption{驻波形成示意图}
+    \label{fig:standing}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{一维振动不同时刻状态.png}
+    \caption{弦线振动在不同时刻的状态示意图}
+    \label{fig:states}
+\end{figure}
+
+\paragraph{驻波法测波长}
+由式\eqref{eq:fn}，当弦线上形成 $n$ 个稳定驻波（即 $n$ 个半波）时，弦长 $L$ 与波长 $\lambda$ 满足
+\begin{equation}
+    L=n\,\frac{\lambda}{2}\quad\Longrightarrow\quad \lambda=\frac{2L}{n} .
+    \label{eq:lambda}
+\end{equation}
+实验中由信号发生器读出激励频率 $f$，测出两端波节间的弦长 $L$ 并数出半波数 $n$，即可由式\eqref{eq:lambda}算出波长 $\lambda$，再由 $v=f\lambda$ 求出波速，并与理论值 $v=\sqrt{T/\mu}$（式\eqref{eq:v}）比较。
+
+\paragraph{线密度的测量}
+线密度 $\mu$ 可直接测量：截取一段待测棉线，用天平称其质量 $m$、用米尺量其长度 $L'$，则 $\mu=\dfrac{m}{L'}$。也可由驻波法反求：由 $v=\sqrt{T/\mu}$ 与 $v=f\lambda$，结合式\eqref{eq:lambda}得
+\begin{equation}
+    \mu=\frac{T}{v^2}=\frac{n^2T}{4L^2f^2} .
+    \label{eq:mu}
+\end{equation}
+
+\paragraph{变张力与扫频规律}
+由 $v=\sqrt{T/\mu}$ 与 $v=f\lambda$，在频率 $f$ 一定时，波长与张力满足
+\begin{equation}
+    \lambda=\frac{1}{f}\sqrt{\frac{T}{\mu}},
+\end{equation}
+两边取对数得
+\begin{equation}
+    \ln\lambda=\frac{1}{2}\ln T+\text{常数} .
+\end{equation}
+据此，保持频率不变、改变张力，作 $\ln\lambda-\ln T$ 图，若为斜率约 $1/2$ 的直线即可验证 $\lambda\propto\sqrt{T}$；固定 $T$、$L$ 时，各阶共振频率 $f_n=n f_1$ 呈等间隔分布。
+
+\subsubsection{实验过程}
+
+\paragraph{预备实验：测定棉线的线密度}
+\begin{enumerate}
+    \item 截取一段待测棉线，用天平测出其质量 $m$；
+    \item 将棉线自然伸直（不拉伸），用米尺测出其长度 $L'$；
+    \item 由 $\mu=m/L'$ 计算棉线的线密度，重复测量取平均，作为后续实验的已知量。
+\end{enumerate}
+
+\paragraph{常规实验：驻波法测波长}
+\begin{enumerate}
+    \item 将弦线一端固定在振动源（激励器）上，另一端跨过定滑轮后悬挂砝码盘，施加一定张力 $T=mg$（含盘重）。
+    \item 固定频率，调节支撑点（劈尖）位置；或固定位置，调节频率，使弦线上出现清晰、稳定的驻波，记录此时频率 $f$ 与半波数 $n$。
+    \item 用标尺测出两端波节之间的弦长 $L$，由 $\lambda=2L/n$ 计算波长，再由 $v=f\lambda$ 求出波速。
+    \item 保持张力不变，改变频率大小，使弦线上依次出现 $n=1,2,3,\cdots$ 个波腹，记录对应的频率与弦长，测量波长并验证 $f_n=n f_1$。
+    \item 保持张力、频率一定，复测波长，并将测得的波速 $v$ 与理论值 $v=\sqrt{T/\mu}$（式\eqref{eq:v}）比较。
+\end{enumerate}
+
+\paragraph{拓展实验：变张力扫频}
+\begin{enumerate}
+    \item 保持频率不变，依次改变砝码以改变张力大小，调节支撑点位置使弦线重新形成稳定驻波，测量相应波长，记录 $T$ 与 $\lambda$。
+    \item 作 $\ln\lambda-\ln T$ 图，验证其斜率约为 $1/2$，即 $\lambda\propto\sqrt{T}$；也可固定张力扫频，记录 $f_n$ 与 $n$，验证 $f_n=n f_1$。
+    \item 数据处理：由 $v=f\lambda$ 与 $v=\sqrt{T/\mu}$ 作线性回归，求得线密度 $\mu$，并进行不确定度分析。
+\end{enumerate}
+
+
+\subsection{实验重点（3分）}
+重点掌握驻波法测波长：理解一维波动方程的建立及两端固定弦线驻波形成的条件 $L=n\lambda/2$，熟练运用 $v=\sqrt{T/\mu}$、$f_n=\dfrac{n}{2L}\sqrt{T/\mu}$ 等关系；学会固定弦长后调节频率与张力，形成清晰稳定驻波并准确测出波长。
+
+\subsection{实验难点（2分）}
+\begin{enumerate}
+    \item 需同时调节频率、张力与弦长，才能形成清晰稳定的驻波；
+    \item 波节并非绝对静止，须找准振幅最小点以减小波长测量误差；
+    \item 滑轮摩擦与频率漂移会给张力、频率带来系统误差。
+\end{enumerate}
+
+\end{document}

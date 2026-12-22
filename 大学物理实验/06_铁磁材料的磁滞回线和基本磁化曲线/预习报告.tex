@@ -1,0 +1,77 @@
+\documentclass{Preport}%预习报告类（Preport.cls 已放在同目录）
+
+\usepackage{amsmath, amssymb, amsfonts}%正文用到 \boxed、\eqref、\text 等，需加载
+\usepackage{float}%正文用到 figure[H]，需加载
+\usepackage{subcaption}%正文用到 subfigure，需加载
+
+\exname{铁磁材料的磁滞回线和基本磁化曲线} %实验名称
+\instructor{陈飞燕} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{10} %月
+\nday{27} %日
+\nweekday{二} %星期几，e.g. \nweekday{三}
+\daypart{上午}%上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\makecover%输出封面
+
+\section{预习报告（10分）}
+\subsection{实验综述（5分）}
+\subsubsection{实验目的}
+本实验主要研究铁磁材料的磁滞回线和基本磁化曲线，了解采用示波器测动态磁滞回线的原理，通过实验测量材料在不同磁场下的磁化强度，分析其磁性特征。
+
+\subsubsection{实验原理}
+铁磁性材料（例如铁、钴、镍 及其合金）是一种性能优异的磁性材料。在外磁场作用下能被强烈磁化，故在电工和电子技术中获得广泛应用。
+当磁场强度为H的磁场作用于磁介质时，磁介质也要产生附加磁场，其磁化强度M与H的比值为磁化率$\chi_m=M/H$。此时磁介质中的总磁感应强度B为
+\begin{equation}
+    B = \mu_0(H+M) = \mu_0(1+\chi_m)H = \mu H
+\end{equation}
+式中$\mu_0$为真空磁导率，$\mu$为磁介质的磁导率。
+
+对于铁磁质而言，M与H的关系非常复杂，它不仅取决于H，而且还与材料的磁化历史有关，即B-H曲线（或M-H曲线）不是单值函数，这种现象称为磁滞。以下这张图展示了典型的铁磁材料的磁滞回线和基本磁化曲线。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figures/v02-hysteresis_curve.png}
+    \caption{铁磁材料的磁滞回线和基本磁化曲线示意图}
+    \label{fig:hysteresis_curve}
+\end{figure}
+
+\subsubsection{实验器材原理}
+在本实验中，为了在示波器上观察磁滞回线，我们需要将磁场强度 H 和磁感应强度 B 转换为相互垂直的电压信号 $U_x$ 和 $U_y$。
+
+\subsubsection{实验方法}
+将 $H$、$B$ 分别转换为相互垂直的电压信号。原线圈通交变电流产生磁场，其串联取样电阻 $R_1$ 两端电压 $U_x$ 与 $H$ 成正比，即 $H=\frac{N_1}{LR_1}U_x$；副线圈感应电动势经 $RC$ 积分电路后，电容两端电压 $U_y$ 与 $B$ 成正比，即 $B=-\frac{CR_2}{N_2S}U_y$。把 $U_x$、$U_y$ 分别接示波器 $X$、$Y$ 轴，屏上即显示磁滞回线。
+
+\subsubsection{实验步骤}
+\begin{enumerate}
+    \item 连接电路，调节交流励磁电压至零进行退磁；
+    \item 逐级增大励磁电压，测量基本磁化曲线各端点坐标；
+    \item 用光标功能测量磁滞回线上各点坐标；
+    \item 由数据计算剩磁 $B_r$、矫顽力 $H_c$ 并绘图。
+\end{enumerate}
+
+\subsection{实验重点（3分）}
+\begin{enumerate}
+    \item 掌握磁滞回线、基本磁化曲线的物理意义；
+    \item 理解将 $H$、$B$ 转换为电压 $U_x$、$U_y$ 的电路原理；
+    \item 准确测量回线关键点，计算 $B_s$、$B_r$、$H_c$。
+\end{enumerate}
+
+\subsection{实验难点（2分）}
+\begin{enumerate}
+    \item 正确连接和调试电路，正确操作和读取示波器数据。
+    \item 准确测量磁滞回线上的各点坐标，确保数据的可靠性。
+    \item 运用Matlab绘图工具，绘制本实验图像并进行数据分析。
+    \item 比例常数的测定要求精度高，否则影响 $B$ 与 $H$ 的计算。
+    \item 样品形状上的不均或者磁性上的偏差都会导致测量结果出现误差。
+\end{enumerate}
+
+\end{document}

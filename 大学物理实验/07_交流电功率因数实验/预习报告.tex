@@ -1,0 +1,50 @@
+\documentclass{Preport}%预习报告类（Preport.cls 已放在同目录）
+
+\usepackage{amsmath, amssymb, amsfonts}%正文用到 \text 等，需加载
+\usepackage{float}%正文用到 figure[H]，需加载
+
+\exname{交流电功率因数实验} %实验名称
+\instructor{杨佳楠} %指导教师
+\class{} %班级
+\name{} %姓名
+\stuid{} %学号
+
+\nyear{2026} %年
+\nmonth{11} %月
+\nday{3} %日
+\nweekday{二} %星期几，e.g. \nweekday{三}
+\daypart{上午}%上午/下午
+
+\redate{} %如有实验补做，补做日期
+\resitu{} %情况说明：
+
+\begin{document}
+\makecover%输出封面
+
+\section{预习报告（10分）}
+\subsection{实验综述（5分）}
+
+\textbf{实验原理}　日光灯为感性负载，镇流器（带铁芯电感线圈）使电流 $\dot I$ 滞后电压 $\dot U$ 相位角 $\varphi$，故有功功率 $P$ 小于视在功率 $S=UI$。功率因数
+\[
+    \lambda=\cos\varphi=\frac{P}{UI}=\frac{P}{S},
+\]
+表示电源容量利用率；$\cos\varphi$ 越低，输送相同有功功率所需电流越大、损耗越高。并联补偿电容 $C$（如图 \ref{fig:rlc_circuit}）可提高功率因数：其电流 $\dot I_C$ 超前电压 $90^\circ$，抵消感性电流 $\dot I_L$ 的无功分量，使总电流 $\dot I=\dot I_L+\dot I_C$ 减小、相位角由 $\varphi$ 减为 $\varphi'$。$\varphi'=0$ 时呈纯阻性、$\cos\varphi$ 最大；$C$ 过大则过补偿，电路转容性，功率因数下降。
+
+\textbf{实验方法}　按图连接电路。先不接电容，闭合电源与日光灯开关，观察启辉至灯管稳定发光；用电压表、电流表、功率表测额定电压下的 $U$、$I$、$P$，由 $\cos\varphi=P/(UI)$ 算功率因数。再并入电容箱，令电容由小到大（$1\sim7\,\mu\mathrm F$）逐档调节，记录各档数据，找出电流最小、功率因数最大的电容值；最后计算各组功率因数并作 $\cos\varphi$--$C$ 散点图，观察先升后降规律。
+
+\textbf{实验现象}　未接电容时电流较大、功率因数较低（约 $0.5$）。随电容增大，总电流先减后增，功率因数先升后降；电容取某值时电流最小、功率因数接近 $1$，近于纯阻性；继续增大则呈容性，电流回升、功率因数下降。启动时启辉器双金属片断开产生高压，使灯管内气体电离放电，灯光由暗渐亮。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{figures/交流负载电路.jpg}
+    \caption{含不同负载及补偿电容的交流电路模型}
+    \label{fig:rlc_circuit}
+\end{figure}
+
+\subsection{实验重点（3分）}
+理解功率因数 $\cos\varphi=P/S$ 的物理意义；掌握感性负载中电流滞后电压的相位特征与相量分析法；掌握并联电容补偿无功、提高功率因数的原理，理解补偿电容对总电流与功率因数的影响规律及过补偿的危害。
+
+\subsection{实验难点（2分）}
+准确判断电压与电流相位的超前、滞后关系，结合相量图区分感性、容性补偿状态；精确捕捉电流最小、功率因数最大的最佳补偿电容值，减小测量误差对曲线规律的影响。
+
+\end{document}
